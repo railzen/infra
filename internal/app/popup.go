@@ -235,7 +235,8 @@ func popupWndProc(hwnd, m, wp, lp uintptr) uintptr {
 	}
 	switch m {
 	case wmActivate:
-		if wp&0xffff == waInactive && !ownedBy(lp, hwnd) && !p.switching {
+		addingSite := p.kind == "edit" && p.arg == ""
+		if wp&0xffff == waInactive && !addingSite && !p.switching && !ownedBy(lp, hwnd) {
 			p.hide()
 		}
 	case wmSize:
